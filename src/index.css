@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-didot: "GFS Didot", Didot, "Bodoni MT", "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-major: "Major Mono Display", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f5f0e6;
+    color: #1f1c18;
+    font-family: var(--font-sans);
+  }
+}
+
+.didot-body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-synthesis-weight: none;
+}
+
+/* Custom subtle scrollbars for editorial monograph drawers */
+.editorial-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(31, 28, 24, 0.18);
+  border-radius: 3px;
+}
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 28, 24, 0.32);
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sliderBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sliderBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sliderPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sliderPopOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+}
+
+@keyframes arrowBobLeft {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes arrowBobRight {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes arrowEdgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(154, 91, 44, 0.34), 0 8px 24px rgba(17, 17, 17, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(154, 91, 44, 0), 0 8px 24px rgba(17, 17, 17, 0.14);
+  }
+}
+
+.animate-page-reveal {
+  animation: pageReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slider-backdrop-in {
+  animation: sliderBackdropIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slider-backdrop-out {
+  animation: sliderBackdropOut 240ms ease-out both;
+}
+
+.animate-slider-in {
+  animation: sliderPopIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slider-out {
+  animation: sliderPopOut 240ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.animate-bob-left {
+  animation: arrowBobLeft 1.45s ease-in-out infinite, arrowEdgePulse 1.8s ease-out infinite;
+}
+
+.animate-bob-right {
+  animation: arrowBobRight 1.45s ease-in-out infinite, arrowEdgePulse 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
